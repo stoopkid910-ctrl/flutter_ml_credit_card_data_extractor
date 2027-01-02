@@ -23,6 +23,8 @@ class ResultPage extends StatefulWidget {
 class _ResultPageState extends State<ResultPage> {
   late String cardNumber;
   late String expiryDate;
+  late final TextEditingController _cardController;
+  late final TextEditingController _expiryController;
 
   static const int animateDelay = 450;
 
@@ -31,30 +33,104 @@ class _ResultPageState extends State<ResultPage> {
     super.initState();
     cardNumber = widget.cardNumber;
     expiryDate = widget.expiryDate;
+    _cardController = TextEditingController(text: cardNumber);
+    _expiryController = TextEditingController(text: expiryDate);
   }
 
   void onTapExpiryDate() async {
     final result = await showExpiryPicker(context, expiryDate);
     if (result != null) {
-      setState(() => expiryDate = result);
+      setState(() {
+        expiryDate = result;
+        _expiryController.text = result;
+      });
     }
+  }
+
+  @override
+  void dispose() {
+    _cardController.dispose();
+    _expiryController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF5F7FB),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-                onPressed: () => Navigator.pop(context),
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.arrow_back_rounded,
+                        color: Color(0xFF17213A),
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE7F7EF),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          size: 14,
+                          color: Color(0xFF27A66F),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          "Scanned",
+                          style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF27845F),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 28),
+              Text(
+                "Review details",
+                style: GoogleFonts.manrope(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF17213A),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                "Confirm the scanned information below.",
+                style: GoogleFonts.manrope(
+                  fontSize: 15,
+                  color: const Color(0xFF7B8496),
+                ),
+              ),
+              const SizedBox(height: 24),
               FadeAnimation(
                 delay: const Duration(milliseconds: 0),
                 child: Hero(
@@ -78,13 +154,15 @@ class _ResultPageState extends State<ResultPage> {
                   children: [
                     Text(
                       "Card Number",
-                      style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w500,
+                      style: GoogleFonts.manrope(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF47546A),
                       ),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
-                      initialValue: cardNumber,
+                      controller: _cardController,
                       onChanged: (value) {
                         setState(() => cardNumber = value);
                       },
@@ -95,9 +173,6 @@ class _ResultPageState extends State<ResultPage> {
                       ],
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
                         hintText: "XXXX XXXX XXXX XXXX",
                       ),
                     ),
@@ -114,19 +189,18 @@ class _ResultPageState extends State<ResultPage> {
                   children: [
                     Text(
                       "Expiry Date",
-                      style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w500,
+                        style: GoogleFonts.manrope(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF47546A),
                       ),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
                       readOnly: true,
                       onTap: onTapExpiryDate,
-                      controller: TextEditingController(text: expiryDate),
+                        controller: _expiryController,
                       decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
                         hintText: "MM/YY",
                         suffixIcon: const Icon(Icons.calendar_month),
                       ),
@@ -139,7 +213,17 @@ class _ResultPageState extends State<ResultPage> {
 
               FadeAnimation(
                 delay: const Duration(milliseconds: animateDelay + 100),
-                child: ElevatedButton(onPressed: () {}, child: Text("Submit")),
+                child: ElevatedButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Card details saved"),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  },
+                  child: const Text("Confirm Card"),
+                ),
               ),
             ],
           ),

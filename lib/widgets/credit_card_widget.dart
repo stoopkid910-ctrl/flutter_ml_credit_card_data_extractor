@@ -14,12 +14,23 @@ class CreditCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width,
-      height: 220,
-      padding: const EdgeInsets.all(24),
+      width: double.infinity,
+      constraints: const BoxConstraints(minHeight: 205, maxHeight: 220),
+      padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
       decoration: BoxDecoration(
-        color: const Color(0xFF141847),
-        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF202B63), Color(0xFF101735)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x2A202B63),
+            blurRadius: 24,
+            offset: Offset(0, 12),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,28 +39,42 @@ class CreditCardWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "CARD DETAILS",
-                style: GoogleFonts.montserrat(
-                  color: Colors.white..withValues(alpha: 0.6),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                "NOVA",
+                style: GoogleFonts.manrope(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.2,
                 ),
               ),
-              Icon(
-                Icons.credit_card,
-                color: Colors.white..withValues(alpha: 0.8),
-                size: 30,
+              Container(
+                width: 42,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFC9D5E8),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: Center(
+                  child: Container(
+                    width: 27,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: const Color(0xFF8292AD)),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
-          const Spacer(),
+          const SizedBox(height: 26),
           Text(
             cardNumber.isEmpty ? "**** **** **** ****" : cardNumber,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.manrope(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               letterSpacing: 2,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const Spacer(),
@@ -62,18 +87,20 @@ class CreditCardWidget extends StatelessWidget {
                 children: [
                   Text(
                     "CVV",
-                    style: GoogleFonts.montserrat(
-                      color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 10,
+                    style: GoogleFonts.manrope(
+                      color: Colors.white.withValues(alpha: 0.65),
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     "***",
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.manrope(
                       color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -84,18 +111,20 @@ class CreditCardWidget extends StatelessWidget {
                 children: [
                   Text(
                     "EXPIRES",
-                    style: GoogleFonts.montserrat(
-                      color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 10,
+                    style: GoogleFonts.manrope(
+                      color: Colors.white.withValues(alpha: 0.65),
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     expiryDate.isEmpty ? "MM/YY" : expiryDate,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.manrope(
                       color: Colors.white,
                       fontSize: 14,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
